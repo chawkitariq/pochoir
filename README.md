@@ -92,6 +92,6 @@ Long reading, very dense screens (trading, monitoring), luxury, mourning or medi
 
 ## Licence
 
-[MIT No Attribution](LICENSE) (MIT-0): use, modify and sell anything, no credit required.
+[MIT](LICENSE): use, modify and sell anything, as long as the copyright notice and the licence stay with the files you copy. Keep `LICENSE` next to them.
 
 The fonts, Saira Stencil One and Barlow, are not included. They load from Google Fonts and keep their own licence. Host them yourself if the site must not load anything from outside.
