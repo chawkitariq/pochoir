@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Source of docs/preview.png: capture this page at 1600 x 1060. Neutral words on purpose. -->
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Pochoir preview</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pochoir.css"><script src="../pochoir.js"></script>
+<style>
+body{width:1600px;height:1060px;overflow:hidden}
+.board{display:grid;grid-template-columns:930px 282px 1fr;grid-template-rows:590px 1fr;gap:28px;padding:30px;height:1060px}
+.win{overflow:hidden;border:3px solid var(--ink);display:flex;flex-direction:column}
+.win .nav,.win .hero{padding-inline:32px}.win h1{font-size:164px;padding:0 32px}
+.hero{display:grid;grid-template-columns:350px 1fr;gap:24px;align-items:end;flex:1}.hero .stack{padding-bottom:30px}
+.trio{display:flex;align-items:end;gap:10px}.trio>*{flex:1}
+.phone{border-width:8px;border-radius:30px;background:var(--ground)}.phone .wall{padding:18px 16px 14px}.phone .in2{padding:0 16px;display:grid;gap:14px}.phone h2{font-size:36px}.phone .list .plate{width:58px;height:54px}.phone .list .plate pochoir-art{width:42px}.phone .list b{font-size:18px}.phone .list>li{gap:12px;padding:9px 0}
+.low{grid-column:1/3;display:grid;grid-template-columns:1fr 470px;gap:28px}.low h2{font-size:44px}.low .table{margin:12px 0 18px}.low .table td{padding-block:13px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.three .card{gap:8px;padding:18px 14px}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.figures .plate{padding-top:8px}.figures pochoir-art{width:150px}
+.sample{font-size:120px;line-height:.85}.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pal i{height:48px;border:3px solid var(--text)}
+</style></head><body><div class="board">
+<div class="win wall"><div class="nav"><span class="brand">Your brand</span><a href="#">Work</a><a href="#">About</a><a class="btn small" href="#">Contact</a></div><h1>Say it<br>big</h1><div class="hero"><div class="stack"><p class="lead">A site, an app, a shop or a poster: the same style holds.</p><div class="row"><button class="btn main">Get started</button><button class="btn">See more</button></div></div><div class="trio on-floor"><pochoir-art name="lamp"></pochoir-art><pochoir-art name="chair"></pochoir-art><pochoir-art name="book"></pochoir-art></div></div><div class="floor"></div></div>
+<div class="win phone"><div class="wall deep"><h2>Good morning</h2></div><div class="in2"><ul class="list" style="margin-top:16px"><li><span class="plate yellow"><pochoir-art name="person"></pochoir-art></span><span><b>Call Maya</b>9:00</span></li><li><span class="plate"><pochoir-art name="cup"></pochoir-art></span><span><b>Lunch</b>12:30</span></li><li><span class="plate yellow"><pochoir-art name="book"></pochoir-art></span><span><b>Send the draft</b>Due today</span></li></ul><label class="tick"><input type="checkbox" checked><i></i>Water the plant</label><button class="btn main">Add something</button></div></div>
+<div class="stack"><div class="stencil sample">ABC</div><div class="pal" id="pal"></div><div class="row"><button class="btn main">Button</button><button class="btn">Button</button></div><div class="choices"><button class="choice" aria-pressed="true">Chosen</button><button class="choice" aria-pressed="false">Choice</button></div><label class="field">Label<input class="input" value="Something typed"></label><div class="row"><label class="tick"><input type="checkbox" checked><i></i>On</label><label class="tick"><input type="radio" checked><i class="round"></i>One</label><span class="tag sky">Ready</span></div><div class="note">Saved<button class="btn small">Undo</button></div></div>
+<div class="low"><div><div class="row between"><h2>Projects</h2><div class="choices"><button class="choice" aria-pressed="true">List</button><button class="choice" aria-pressed="false">Board</button></div></div>
+<table class="table"><tbody><tr><td><b>Website</b></td><td>Design</td><td><span class="tag yellow">In progress</span></td><td class="num">4,200</td></tr><tr><td><b>Mobile app</b></td><td>Build</td><td><span class="tag sky">On track</span></td><td class="num">8,900</td></tr><tr><td><b>Newsletter</b></td><td>Writing</td><td><span class="tag red">Late</span></td><td class="num">650</td></tr></tbody></table>
+<div class="three"><article class="card"><h3>One idea</h3><p>Said in a line.</p></article><article class="card"><h3>A second</h3><p>Right beside it.</p></article><article class="card"><h3>A third</h3><p>And so on.</p></article></div></div>
+<div class="figures"><div class="plate"><pochoir-art name="house"></pochoir-art></div><div class="plate yellow"><pochoir-art name="cup"></pochoir-art></div><div class="plate paper"><pochoir-art name="plant"></pochoir-art></div><div class="plate red"><pochoir-art name="person"></pochoir-art></div></div></div>
+<div class="cloth-frame"><div style="display:grid;align-content:center;gap:14px"><span class="stencil" style="font-size:54px">Cut<br>paint<br>slip</span><p>Stencil, flat colour, cloth.</p></div></div>
+</div><script type="module">document.getElementById('pal').innerHTML='red yellow sky blue deep tar clay paper'.split(' ').map(c=>`<i style="background:var(--${c})"></i>`).join('')</script></body></html>

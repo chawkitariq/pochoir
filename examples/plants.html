@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Windowsill, house plants (example)</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../pochoir.css"><script src="../pochoir.js" defer></script>
+<style>
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.side{display:flex;flex-direction:column;gap:26px;padding:22px 20px;position:sticky;top:0;height:100dvh}
+.side nav{display:grid;gap:12px}.side .choice{text-align:left;min-height:50px}.side .foot{margin-top:auto;display:grid;gap:14px}
+main{padding:26px clamp(16px,3vw,44px) 90px;max-width:1240px;width:100%}
+.head{margin-bottom:24px}.today{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:36px;align-items:start}
+.done b{text-decoration:line-through;text-decoration-thickness:3px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+@media(max-width:1000px){.today{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.shell{display:block}.side{position:static;height:auto;gap:14px;padding:14px 16px}.side nav{grid-template-columns:repeat(3,1fr);gap:10px}.side .choice{text-align:center;padding-inline:4px}.side .top{display:flex;align-items:center}.side .foot{display:contents}.side .foot p{display:none}.side .foot .btn{position:absolute;right:16px;top:10px}}
+</style></head><body><div class="shell">
+<aside class="side wall deep"><span class="brand">Windowsill</span><nav id="nav" aria-label="Main"><button class="choice" data-v="today">Today</button><button class="choice" data-v="plants">Plants</button><button class="choice" data-v="log">Log</button></nav><div class="foot"><p class="small">Example app. Plants and dates are invented; nothing is saved.</p><button class="btn small" data-theme-toggle>Dark</button></div></aside>
+<main>
+<section id="today"><div class="head row between"><div><h1 style="font-size:clamp(38px,5.4vw,76px)" id="title"></h1><p class="soft">Saturday 13 March</p></div></div><div class="today"><ul class="list" id="tasks"></ul><div class="cloth-frame"><div class="stack" id="focus"></div></div></div></section>
+<section id="plants" hidden><div class="head row between"><h2>Plants</h2><button class="btn main" id="new">Add a plant</button></div><div class="row between" style="margin-bottom:22px"><div class="choices" id="rooms" role="group" aria-label="Filter by room"></div><label class="field"><span class="sr">Search plants</span><input class="input" id="q" type="search" placeholder="Search by name"></label></div><div class="grid cards" id="cards"></div></section>
+<section id="log" hidden><div class="head"><h2>Log</h2></div><div class="table-wrap" tabindex="0" role="region" aria-label="Care log"><table class="table"><thead><tr><th>Day</th><th>Plant</th><th>Care</th><th>Room</th></tr></thead><tbody id="lines"></tbody></table></div></section>
+</main></div>
+<dialog class="sheet" id="dlg" aria-labelledby="dt"><form class="stack" id="form" novalidate><h3 id="dt">Add a plant</h3><label class="field">Name<input class="input" name="name" autocomplete="off" aria-describedby="err"></label><p class="error" id="err" hidden>Give the plant a name.</p><label class="field">Looks like<select class="input" name="art"><option value="cactus">Cactus</option><option value="fern">Fern</option><option value="blades">Tall blades</option><option value="plant">Broad leaves</option><option value="trailing">Trailing</option></select></label><label class="field">Room<select class="input" name="room"><option>Kitchen</option><option>Bedroom</option><option>Office</option></select></label><label class="tick"><input type="checkbox" name="due" checked><i></i>Water it today</label><div class="row"><button class="btn main">Add</button><button class="btn" type="button" id="cancel">Cancel</button></div></form></dialog>
+<div class="note good toast" id="toast" role="status" hidden><span id="tt"></span><button class="btn small" id="undo">Undo</button></div>
+<script type="module">
+const $=i=>document.getElementById(i),safe=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const pot=p=>p.fill('M50 108h60l-8 42H58z','red')+p.fill('M42 96h76v14H42z','red');
+Pochoir.add('cactus',160,150,p=>p.fill('M62 96V34q0-20 18-20t18 20v62z','sky')+p.fill('M62 74H46q-14 0-14-14V46h13v12h17zM98 62h14V40h13v18q0 16-16 16H98z','sky')+p.line('M74 30v10M86 44v10M74 58v10M86 74v10')+p.fill(p.round(80,11,8),'yellow',2)+pot(p));
+Pochoir.add('fern',160,150,p=>[['M80 98Q60 30 14 56q34 4 66 42z','blue'],['M80 98Q100 30 146 56q-34 4-66 42z','blue'],['M80 98Q34 46 42 8q38 24 38 90z','sky'],['M80 98q46-52 38-90-38 24-38 90z','sky']].map(a=>p.fill(...a)).join('')+p.line('M78 92Q66 50 48 20M82 92q12-42 30-72')+pot(p));
+Pochoir.add('blades',160,150,p=>p.fill('M58 98L40 30l34 68z','sky')+p.fill('M84 98L120 22 102 98z','sky')+p.fill('M64 98L72 4l22 94z','yellow')+p.line('M76 30l4 62M108 52L96 94M50 56l14 38')+pot(p));
+Pochoir.add('trailing',160,150,p=>pot(p)+p.line('M60 96Q20 70 22 136M100 96q40-26 38 34M80 96q-4-34 10-58')+[[22,104],[18,134],[40,78],[138,100],[142,130],[120,76],[90,36],[74,58],[96,66]].map(([x,y],i)=>p.fill(`M${x-13} ${y}q13-16 26 0-13 16-26 0z`,i%2?'sky':'blue',3)).join(''));
+let P=[['Spike','cactus','Office','Rotate the pot',0],['Aunt Fern','fern','Bedroom','Water, 200 ml',1],['The Sword','blades','Bedroom','Wipe the leaves',1],['Big Leaf','plant','Kitchen','Water, 400 ml',1],['Rapunzel','trailing','Kitchen','Water, 150 ml',1],['Needles','cactus','Kitchen','Nothing until April',0]].map((a,i)=>({id:i,name:a[0],art:a[1],room:a[2],care:a[3],due:!!a[4],done:false}));
+let log=[['Fri 12 March','Spike','Rotated the pot','Office'],['Thu 11 March','Rapunzel','Watered, 150 ml','Kitchen'],['Wed 10 March','Aunt Fern','Misted','Bedroom'],['Mon 8 March','Big Leaf','Watered, 400 ml','Kitchen'],['Sun 7 March','The Sword','Repotted','Bedroom']];
+let room='All',undo=null,timer;
+const art=p=>`<pochoir-art name="${p.art}"></pochoir-art>`,tint=p=>({Kitchen:'yellow',Bedroom:'paper',Office:'paper'}[p.room]);
+function draw(){
+  const T=P.filter(p=>p.due),left=T.filter(p=>!p.done);
+  $('title').textContent=left.length?`${left.length} ${left.length>1?'plants':'plant'} to see`:'All done';
+  $('tasks').innerHTML=T.map(p=>`<li class="${p.done?'done':''}"><span class="plate ${tint(p)}">${art(p)}</span><span><b>${safe(p.name)}</b>${p.care}, ${p.room.toLowerCase()}</span><label class="tick end"><input type="checkbox" data-id="${p.id}" ${p.done?'checked':''}><i></i><span class="sr">${safe(p.name)} done</span></label></li>`).join('');
+  const f=left[0];$('focus').innerHTML=f?`<div class="plate ${tint(f)}" style="margin:-18px -18px 0">${art(f)}</div><h3>Next: ${safe(f.name)}</h3><dl class="facts"><div class="key"><dt>Care</dt><dd>${f.care}</dd></div><div><dt>Room</dt><dd>${f.room}</dd></div></dl><button class="btn main" data-id="${f.id}">Mark as done</button>`:'<h3>Nothing left</h3><p>Every plant has been seen today. Come back tomorrow.</p>';
+  $('rooms').innerHTML=['All','Kitchen','Bedroom','Office'].map(r=>`<button class="choice" aria-pressed="${r===room}">${r}</button>`).join('');
+  const q=$('q').value.toLowerCase(),L=P.filter(p=>(room==='All'||p.room===room)&&p.name.toLowerCase().includes(q));
+  $('cards').innerHTML=L.map(p=>`<article class="card"><div class="plate ${tint(p)}">${art(p)}</div><h3>${safe(p.name)}</h3><div class="row"><span>${p.room}</span><span class="tag ${p.due&&!p.done?'yellow':'sky'}">${p.due&&!p.done?'Today':'Fine'}</span></div><button class="btn small" data-rm="${p.id}" aria-label="Remove ${safe(p.name)}">Remove</button></article>`).join('')||'<div class="note">No plant matches. Try another room or name.</div>';
+  $('lines').innerHTML=log.map(l=>`<tr>${l.map(c=>`<td>${safe(c)}</td>`).join('')}</tr>`).join('');
+}
+function go(v){for(const b of $('nav').children){const on=b.dataset.v===v;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$(b.dataset.v).hidden=!on}}
+function say(t,back){const s=[structuredClone(P),[...log]];back();draw();undo=()=>{[P,log]=s;draw()};$('tt').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,6000)}
+function toggle(id){const p=P.find(x=>x.id===id);say(p.done?`${p.name} is back on the list.`:`${p.name} is done.`,()=>{p.done=!p.done;p.done?log.unshift(['Sat 13 March',p.name,p.care,p.room]):log=log.filter(l=>!(l[0]==='Sat 13 March'&&l[1]===p.name))})}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+$('tasks').onchange=e=>{const id=e.target.dataset.id;toggle(+id);$('tasks').querySelector(`[data-id="${id}"]`).focus()};
+$('focus').onclick=e=>{const b=e.target.closest('[data-id]');if(b)toggle(+b.dataset.id)};
+$('rooms').onclick=e=>{const b=e.target.closest('button');if(b){room=b.textContent;draw();$('rooms').querySelector('[aria-pressed=true]').focus()}};
+$('q').oninput=draw;
+$('cards').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){const p=P.find(x=>x.id===+b.dataset.rm);say(`${p.name} removed.`,()=>P=P.filter(x=>x!==p))}};
+$('undo').onclick=()=>{undo?.();$('toast').hidden=true};
+const clear=()=>{$('form').reset();$('err').hidden=true;$('form').elements.name.removeAttribute('aria-invalid')};
+$('new').onclick=()=>{clear();$('dlg').showModal()};$('cancel').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements,n=f.name.value.trim();f.name.setAttribute('aria-invalid',!n);$('err').hidden=!!n;if(!n)return f.name.focus();$('dlg').close();say(`${n} added.`,()=>P.unshift({id:Date.now(),name:n,art:f.art.value,room:f.room.value,care:'Water, 200 ml',due:f.due.checked,done:false}))};
+go('today');draw();
+</script></body></html>

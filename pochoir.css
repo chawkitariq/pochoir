@@ -1,0 +1,192 @@
+/* Pochoir: stencilled words, woven check, and colour that slips out from under its line.
+   The only source for colours, type, shapes and components. Pages add layout, never a colour. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira+Stencil+One&display=swap");
+
+:root{
+  color-scheme:light dark;
+  /* Inks: the same in both themes. Walls and drawings use them. */
+  --ink:#0c2c30; --paper:#fbfdfb; --red:#c0360e; --yellow:#f2d43a; --sky:#8fd0d3;
+  --blue:#1f57a8; --deep:#073b41; --tar:#34393a; --clay:#d99a4a; --steel:#7d8b8c;
+  /* Roles: these follow the theme. */
+  --ground:light-dark(#e6ede9,#0a2023);
+  --surface:light-dark(#fbfdfb,#12343a);
+  --text:light-dark(#0c2c30,#eef5f1);
+  --soft:light-dark(#3d585b,#adc5c5);
+  --accent:light-dark(#b0300b,#ff9a76);
+  --focus:light-dark(#1f57a8,#8fd0d3);
+  --cloth-base:light-dark(#fbfdfb,#d3dfdb);
+
+  --display:"Saira Stencil One",Impact,sans-serif;
+  --body:Barlow,Arial,sans-serif;
+  --line:3px; --slip:5px; --gap:clamp(16px,2.4vw,30px); --band:clamp(48px,7vw,96px);
+  --cloth:
+    repeating-linear-gradient(0deg,color-mix(in srgb,var(--blue) 80%,transparent) 0 9px,transparent 9px 15px,color-mix(in srgb,var(--red) 80%,transparent) 15px 24px,transparent 24px 46px),
+    repeating-linear-gradient(90deg,color-mix(in srgb,var(--blue) 68%,transparent) 0 9px,transparent 9px 15px,color-mix(in srgb,var(--red) 68%,transparent) 15px 24px,transparent 24px 46px),
+    var(--cloth-base);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* @contrast text ground 7 */      /* @contrast text surface 7 */
+/* @contrast soft ground 4.5 */    /* @contrast soft surface 4.5 */
+/* @contrast accent ground 4.5 */  /* @contrast accent surface 4.5 */
+/* @contrast focus ground 3 */     /* @contrast focus surface 3 */
+/* @contrast paper red 4.5 */      /* @contrast paper deep 7 */
+/* @contrast paper tar 7 */        /* @contrast paper blue 4.5 */
+/* @contrast ink yellow 7 */       /* @contrast ink sky 7 */
+/* @contrast yellow red 3 */       /* @contrast yellow tar 4.5 */
+/* @contrast ink paper 7 */        /* @contrast ink clay 4.5 */
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font:500 18px/1.5 var(--body)}
+h1,h2,h3,.stencil{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(50px,calc(24px + 10.4vw),184px);line-height:.84;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5.4vw,76px)}
+h3{font-size:26px;line-height:1}
+p{margin:0;max-width:58ch;text-wrap:pretty}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.in{max-width:1320px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:var(--band)}
+.lead{font-size:clamp(19px,1.6vw,22px)}
+.small{font-size:16px} .soft{color:var(--soft)} .accent{color:var(--accent);font-weight:700}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px} .between{justify-content:space-between}
+.stack{display:grid;gap:16px;align-content:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:var(--gap)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Walls: whole sections painted one colour, identical in both themes ---------- */
+.wall{--surface:var(--paper);--text:var(--paper);--soft:var(--paper);--accent:var(--yellow);--focus:var(--yellow);--wall:var(--red);--hover:var(--wall);background:var(--wall);color:var(--text)}
+.wall.deep{--wall:var(--deep)} .wall.tar{--wall:var(--tar)}
+.wall.yellow,.wall.sky{--wall:var(--yellow);--text:var(--ink);--soft:var(--ink);--accent:var(--ink);--focus:var(--blue)}
+.wall.sky{--wall:var(--sky)}
+/* What sits on a surface inside a wall goes back to ink on paper. */
+.wall :is(.card,.cloth-frame>*,.input,.note,.sheet){--text:var(--ink);--soft:var(--ink);--accent:var(--red);--focus:var(--blue);--hover:var(--paper);color:var(--text)}
+
+/* The floor: a painted line that drawings stand on. Put it right after the drawing, in the same wall. */
+.floor{height:44px;background:linear-gradient(var(--yellow) 0 9px,var(--tar) 9px)}
+.on-floor{display:block;position:relative;z-index:1;margin-bottom:-24px}
+
+/* ---------- Cloth: the woven check. A frame or a strip, never behind text ---------- */
+.cloth{background:var(--cloth)}
+.cloth-strip{height:24px;background:var(--cloth);border-block:var(--line) solid var(--ink)}
+.cloth-frame{display:grid;background:var(--cloth);border:var(--line) solid var(--ink);padding:18px}
+.cloth-frame>*{background:var(--surface);color:var(--text);border:var(--line) solid var(--ink);padding:18px}
+
+/* ---------- Slip: the fill sits a few pixels off its outline. Hover puts it back in register ---------- */
+.btn,.choice,.tag,.tick>i,.avatar{position:relative;isolation:isolate}
+.btn::before,.choice::before,.tag::before,.tick>i::before,.avatar::before{content:"";position:absolute;inset:calc(var(--line)*-1);z-index:-1;background:var(--fill,transparent);transform:translate(var(--slip),var(--slip));transition:transform .18s cubic-bezier(.3,0,.2,1)}
+/* The line always prints over the colour. */
+:is(.btn,.choice,.tag,.avatar)::after{content:"";position:absolute;inset:calc(var(--line)*-1);border:inherit;pointer-events:none}
+.tick>i{outline:var(--line) solid var(--edge,var(--text));outline-offset:calc(var(--line)*-1)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 20px;border:var(--line) solid var(--text);background:none;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn.main{--fill:var(--yellow);--slip:6px;color:var(--ink);border-color:var(--ink)}
+.btn.danger{--fill:var(--red);color:var(--paper);border-color:var(--ink)}
+.btn.small{min-height:44px;padding:6px 14px}
+.btn:hover:not(:disabled){--slip:0px} .btn:not(.main,.danger):hover:not(:disabled){--fill:var(--text);color:var(--hover,var(--ground))}
+.btn:active:not(:disabled){transform:translate(2px,2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* A filled part keeps its ink line in both themes: on a dark ground, the slipped colour carries the shape. */
+
+/* ---------- Choices ---------- */
+.choices{display:flex;flex-wrap:wrap;gap:12px}
+.choice{min-height:44px;padding:6px 16px;border:var(--line) solid var(--text);background:none;font-weight:700;cursor:pointer}
+.choice:is([aria-pressed=true],[aria-selected=true],[aria-current=page]){--fill:var(--yellow);color:var(--ink);border-color:var(--ink)}
+.choice:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.tick{display:inline-flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-weight:600}
+.tick input{position:absolute;opacity:0;width:26px;height:26px;margin:0}
+.tick>i{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.tick>i::before{inset:0}
+.tick .round{border-radius:50%} .tick .round::before{border-radius:50%}
+.tick input:checked+i{--fill:var(--yellow);--edge:var(--ink)}
+.tick input:checked+i::after{content:"";width:8px;height:15px;border:solid var(--ink);border-width:0 4px 4px 0;transform:translateY(-2px) rotate(42deg)}
+.tick input:checked+.round::after{width:12px;height:12px;border:0;border-radius:50%;background:var(--ink);transform:none}
+.tick input:focus-visible+i{box-shadow:0 0 0 4px var(--ground),0 0 0 8px var(--focus)}
+
+/* ---------- Fields ---------- */
+.field{display:grid;gap:6px;font-weight:700}
+.field .hint{font-weight:500;font-size:16px;color:var(--soft)}
+.input{width:100%;min-height:50px;padding:10px 12px;border:var(--line) solid var(--text);border-radius:0;background:var(--surface);color:var(--text);font-weight:500}
+.input::placeholder{color:var(--soft);opacity:1}
+textarea.input{min-height:120px;resize:vertical}
+.input[aria-invalid=true]{border-color:var(--accent);border-left-width:14px}
+.error{color:var(--accent);font-size:16px;font-weight:700}
+
+/* ---------- Cards, lists, facts ---------- */
+.card{display:flex;flex-direction:column;gap:14px;background:var(--surface);color:var(--text);border:var(--line) solid var(--text);padding:18px}
+.card>.btn:last-child{margin-top:auto}
+.plate{display:grid;place-items:end center;background:var(--sky);padding:14px 14px 0;overflow:hidden;border-bottom:9px solid var(--yellow)}
+.plate.yellow{background:var(--yellow);border-color:var(--red)} .plate.red{background:var(--red)} .plate.paper{background:var(--paper)}
+.card>.plate:first-child{margin:-18px -18px 2px;box-shadow:0 var(--line) 0 var(--text)}
+.plate pochoir-art{width:min(100%,170px)}
+.list>li{display:flex;align-items:center;gap:16px;border-top:var(--line) solid var(--text);padding:14px 0}
+.list>li:last-child{border-bottom:var(--line) solid var(--text)}
+.list b{display:block;font-size:20px;line-height:1.25}
+.list .end{margin-left:auto;flex:none}
+.list .plate{flex:none;width:76px;height:66px;padding:5px 5px 0;border-bottom-width:5px} .list .plate pochoir-art{width:54px}
+.facts>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--soft)}
+.facts>div:first-child{border-top:var(--line) solid var(--text)}
+.facts dd{text-align:right;font-weight:700}
+.facts .key{background:var(--yellow);color:var(--ink);margin-inline:-18px;padding-inline:18px}
+.tag{--slip:3px;--line:2px;display:inline-block;padding:1px 9px;border:2px solid var(--text);font-size:16px;font-weight:700;white-space:nowrap}
+.tag:is(.yellow,.sky,.red){color:var(--ink);border-color:var(--ink)} .tag.yellow{--fill:var(--yellow)} .tag.sky{--fill:var(--sky)} .tag.red{--fill:var(--red);color:var(--paper)}
+.avatar{display:inline-grid;place-items:center;width:48px;height:48px;border:var(--line) solid var(--ink);--fill:var(--sky);color:var(--ink);font:400 20px/1 var(--display);text-transform:uppercase;flex:none}
+.big{display:block;font:400 clamp(40px,5vw,66px)/1 var(--display);text-transform:uppercase;color:var(--accent)}
+
+/* Folded answers */
+.fold{border-top:var(--line) solid var(--text)} .fold:last-child{border-bottom:var(--line) solid var(--text)}
+.fold summary{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font:400 30px/1 var(--display)} .fold[open] summary::after{content:"\2212"}
+.fold p{padding-bottom:18px}
+
+/* ---------- Table ---------- */
+.table-wrap{overflow-x:auto}
+.table{position:relative;width:100%;border-collapse:collapse;text-align:left}
+.table th{font:400 18px/1.1 var(--display);text-transform:uppercase;padding:10px 12px;border-block:var(--line) solid var(--text);white-space:nowrap}
+.table td{padding:12px;border-bottom:1px solid var(--soft)}
+.table tbody tr:last-child td{border-bottom:var(--line) solid var(--text)}
+.table tbody tr:hover td,.table tr[aria-selected=true] td{background:var(--yellow);color:var(--ink)}
+.table .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Navigation ---------- */
+.nav{display:flex;align-items:center;gap:10px 26px;padding-block:16px}
+.brand{font:400 30px/1 var(--display);text-transform:uppercase;text-decoration:none;margin-right:auto}
+.nav a:not(.btn,.brand){font-weight:700;padding:10px 0}
+
+/* ---------- Messages, dialog ---------- */
+.note{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--surface);color:var(--text);border:var(--line) solid var(--text);padding:12px 16px 12px 40px}
+.note::before{content:"";position:absolute;inset:0 auto 0 0;width:24px;background:var(--cloth);border-right:var(--line) solid var(--text)}
+.note.bad::before{background:var(--red)} .note.good::before{background:var(--sky)}
+.note .btn{margin-left:auto}
+.toast{position:fixed;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,calc(100vw - 32px))}
+.sheet{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:18px;border:var(--line) solid var(--ink);background:var(--cloth);color:var(--text)}
+.sheet::backdrop{background:color-mix(in srgb,var(--ink) 72%,transparent)}
+.sheet>*{background:var(--surface);border:var(--line) solid var(--ink);padding:22px}
+
+pochoir-art{display:block} pochoir-art svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------- Optional: only when the subject calls for it ---------- */
+/* Tall pick: two to four big exclusive choices, in lanes, with letters stretched as if seen from afar. */
+.tall-pick{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-left:6px solid var(--text)}
+.tall-pick button{min-width:0;height:200px;padding:24px 4px;border:0;border-right:6px solid var(--text);background:none;cursor:pointer;display:grid;align-content:start;justify-items:center}
+.tall-pick button>span{font:400 clamp(15px,3vw,42px)/1 var(--display);text-transform:uppercase;transform:scaleY(2.1);transform-origin:top}
+.tall-pick button:hover>span{text-decoration:underline;text-decoration-thickness:2px}
+.tall-pick [aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+/* Hundred: a share, counted in squares. Needs a text equivalent. */
+.hundred{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:5px}
+.hundred i{aspect-ratio:1.15;border:2px solid var(--text)} .hundred .a{background:var(--red)} .hundred .b{background:var(--yellow)}
+/* Panels: joints between painted sheets, for a large wall with little on it. */
+.wall.panels{background:repeating-linear-gradient(0deg,transparent 0 186px,color-mix(in srgb,var(--ink) 28%,transparent) 186px 189px,color-mix(in srgb,var(--paper) 14%,transparent) 189px 190px),repeating-linear-gradient(90deg,transparent 0 518px,color-mix(in srgb,var(--ink) 20%,transparent) 518px 520px),var(--wall)}
+
+@media(max-width:620px){
+  .nav{flex-wrap:wrap} .nav::after{content:"";order:2;flex-basis:100%;margin-top:-10px} .nav a:not(.btn,.brand){order:3;padding-block:4px} .table :is(th,td){padding-inline:7px}
+  .hundred{grid-template-columns:repeat(10,minmax(0,1fr));max-width:340px}
+  .tall-pick{border-left-width:3px} .tall-pick button{height:150px;border-right-width:3px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
